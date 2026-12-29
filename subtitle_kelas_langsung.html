@@ -1,0 +1,2355 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Subtitle Kelas Langsung — Versi Publikasi</title>
+  <!-- Google Fonts opsional (dengan fallback font sistem agar tetap jalan offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================
+       VARIABEL TEMA & 4 PRESET SIAP PAKAI
+       ========================================================= */
+    :root {
+      --bg-main: #070B14;
+      --bg-accent: rgba(56, 189, 248, 0.07);
+      --text-active: #FFFFFF;
+      --text-interim: #FDE047;
+      --text-history: #CBD5E1;
+      --line-guide: rgba(255, 255, 255, 0.12);
+      --dock-bg: rgba(15, 23, 42, 0.90);
+      --dock-border: rgba(255, 255, 255, 0.15);
+      --dock-text: #F8FAFC;
+      --dock-muted: #94A3B8;
+      --btn-bg: rgba(255, 255, 255, 0.08);
+      --btn-hover: rgba(255, 255, 255, 0.17);
+      --accent: #0EA5E9;
+      --pin-color: #FACC15;
+      --pin-bg: rgba(250, 204, 21, 0.16);
+      --drawer-bg: #0B1120;
+      --text-shadow: none;
+      --font-size: 64px;
+    }
+
+    /* 1. Gelap Standar (Deep Navy/Slate Elegan) */
+    body[data-theme="dark"] {
+      --bg-main: #070B14;
+      --bg-accent: rgba(56, 189, 248, 0.07);
+      --text-active: #FFFFFF;
+      --text-interim: #FDE047;
+      --text-history: #CBD5E1;
+      --line-guide: rgba(255, 255, 255, 0.12);
+      --dock-bg: rgba(15, 23, 42, 0.90);
+      --dock-border: rgba(255, 255, 255, 0.15);
+      --dock-text: #F8FAFC;
+      --dock-muted: #94A3B8;
+      --btn-bg: rgba(255, 255, 255, 0.08);
+      --btn-hover: rgba(255, 255, 255, 0.17);
+      --drawer-bg: #0B1120;
+      --text-shadow: none;
+    }
+
+    /* 2. Kontras Tinggi (Hitam Pekat + Kuning Terang untuk Proyektor Redup) */
+    body[data-theme="high-contrast"] {
+      --bg-main: #000000;
+      --bg-accent: rgba(255, 230, 0, 0.07);
+      --text-active: #FFE600;
+      --text-interim: #FFFFFF;
+      --text-history: #FFF59D;
+      --line-guide: rgba(255, 230, 0, 0.30);
+      --dock-bg: rgba(10, 10, 10, 0.95);
+      --dock-border: rgba(255, 230, 0, 0.35);
+      --dock-text: #FFFFFF;
+      --dock-muted: #FDE047;
+      --btn-bg: rgba(255, 255, 255, 0.10);
+      --btn-hover: rgba(255, 230, 0, 0.22);
+      --drawer-bg: #080808;
+      --text-shadow: none;
+    }
+
+    /* 3. Mode Terang (Putih Bersih untuk Papan Tulis Interaktif) */
+    body[data-theme="light"] {
+      --bg-main: #F8FAFC;
+      --bg-accent: rgba(2, 132, 199, 0.06);
+      --text-active: #09090B;
+      --text-interim: #B45309;
+      --text-history: #334155;
+      --line-guide: rgba(15, 23, 42, 0.14);
+      --dock-bg: rgba(255, 255, 255, 0.95);
+      --dock-border: rgba(15, 23, 42, 0.15);
+      --dock-text: #0F172A;
+      --dock-muted: #475569;
+      --btn-bg: rgba(15, 23, 42, 0.06);
+      --btn-hover: rgba(15, 23, 42, 0.13);
+      --pin-color: #D97706;
+      --pin-bg: rgba(245, 158, 11, 0.16);
+      --drawer-bg: #FFFFFF;
+      --text-shadow: none;
+    }
+
+    /* 4. Chroma Key Hijau (#00FF00 untuk Overlay OBS / Live Streaming) */
+    body[data-theme="chroma"] {
+      --bg-main: #00FF00;
+      --bg-accent: transparent;
+      --text-active: #FFFFFF;
+      --text-interim: #FFF000;
+      --text-history: #FFFFFF;
+      --line-guide: transparent;
+      --dock-bg: rgba(15, 23, 42, 0.92);
+      --dock-border: rgba(255, 255, 255, 0.22);
+      --dock-text: #F8FAFC;
+      --dock-muted: #CBD5E1;
+      --btn-bg: rgba(255, 255, 255, 0.10);
+      --btn-hover: rgba(255, 255, 255, 0.20);
+      --drawer-bg: #0B1120;
+      --text-shadow:
+        -3px -3px 0 #000, 3px -3px 0 #000,
+        -3px 3px 0 #000, 3px 3px 0 #000,
+        0 4px 10px rgba(0, 0, 0, 0.85);
+    }
+
+    body[data-theme="chroma"] #creator-credit,
+    body[data-theme="chroma"] #sub-status {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-active);
+      user-select: none;
+    }
+
+    /* =========================================================
+       HEADER ATAS & BRANDING ACARA/SEKOLAH
+       ========================================================= */
+    #top-header {
+      position: fixed;
+      top: 12px;
+      left: 16px;
+      right: 16px;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    .header-pill {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: var(--dock-bg);
+      border: 1px solid var(--dock-border);
+      color: var(--dock-text);
+      font-size: 12.5px;
+      font-weight: 600;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+    }
+
+    #branding-pill {
+      display: none;
+      max-width: 40vw;
+      overflow: hidden;
+    }
+    #branding-pill.show {
+      display: inline-flex;
+    }
+    #brand-logo-img {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      object-fit: cover;
+      display: none;
+      flex-shrink: 0;
+    }
+    #brand-logo-img.show {
+      display: block;
+    }
+    .brand-text-wrap {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+      overflow: hidden;
+    }
+    #brand-title-display {
+      font-size: 12.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    #brand-speaker-display {
+      font-size: 11px;
+      color: var(--dock-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .app-title {
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+    .divider { opacity: 0.26; }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #64748B;
+      flex-shrink: 0;
+    }
+    .status-dot.listening {
+      background: #22C55E;
+      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.25);
+    }
+    .status-dot.processing {
+      background: #F59E0B;
+      box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.25);
+    }
+    .status-dot.error { background: #EF4444; }
+
+    /* VU Meter 0ms Real-Time */
+    .vu-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      height: 16px;
+    }
+    .vu-bar {
+      width: 3px;
+      height: 4px;
+      border-radius: 999px;
+      background: #22C55E;
+      will-change: height;
+    }
+
+    .select-compact {
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--dock-border);
+      background: var(--btn-bg);
+      color: var(--dock-text);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+      max-width: 155px;
+    }
+    .select-compact option {
+      color: #0F172A;
+      background: #FFFFFF;
+    }
+
+    .icon-circle-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid var(--dock-border);
+      background: var(--btn-bg);
+      color: var(--dock-text);
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .icon-circle-btn:hover { background: var(--btn-hover); }
+
+    .mono {
+      font-variant-numeric: tabular-nums;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    /* =========================================================
+       LAYOUT UTAMA 16:9 ROLL-UP (LEBAR 92% LAYAR)
+       ========================================================= */
+    #stage {
+      width: 100vw;
+      height: 100vh;
+      display: grid;
+      grid-template-rows: 1fr auto 0.82fr;
+      align-items: center;
+      justify-items: center;
+      padding: 64px 4vw 86px 4vw;
+      overflow: hidden;
+    }
+
+    /* BAGIAN ATAS: Tumpukan Kalimat Ter-Roll ke Atas + Masking Pudar */
+    #history-zone {
+      width: 92vw;
+      max-width: 92vw;
+      height: 100%;
+      align-self: stretch;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 14px;
+      padding-bottom: 16px;
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.45) 35%, rgba(0, 0, 0, 0.88) 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.45) 35%, rgba(0, 0, 0, 0.88) 100%);
+    }
+
+    .rolled-line {
+      width: 100%;
+      text-align: center;
+      font-size: calc(var(--font-size) * 0.68);
+      font-weight: 700;
+      line-height: 1.28;
+      letter-spacing: -0.01em;
+      color: var(--text-history);
+      text-shadow: var(--text-shadow);
+      word-break: break-word;
+      transform: translateY(0);
+      opacity: 0.92;
+      padding: 4px 16px;
+      border-radius: 12px;
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.34s ease;
+    }
+    .rolled-line.entering {
+      transform: translateY(28px);
+      opacity: 0.25;
+    }
+    .rolled-line.pinned {
+      color: var(--pin-color);
+      background: var(--pin-bg);
+      border: 1px solid rgba(250, 204, 21, 0.45);
+    }
+
+    /* BAGIAN TENGAH: Subtitle Terbaru (Aktif / Live) */
+    #active-zone {
+      position: relative;
+      width: 92vw;
+      max-width: 92vw;
+      min-height: calc(var(--font-size) * 1.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 18px 24px;
+      border-top: 1px solid var(--line-guide);
+      border-bottom: 1px solid var(--line-guide);
+      background: radial-gradient(ellipse at center, var(--bg-accent) 0%, transparent 72%);
+      border-radius: 18px;
+    }
+    #active-zone.pinned-active {
+      border-top: 2px solid var(--pin-color);
+      border-bottom: 2px solid var(--pin-color);
+      background: var(--pin-bg);
+    }
+
+    #active-pin-badge {
+      display: none;
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 3px 12px;
+      border-radius: 999px;
+      background: var(--pin-color);
+      color: #09090B;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+    #active-zone.pinned-active #active-pin-badge {
+      display: inline-block;
+    }
+
+    /* ZERO-LAG: Tanpa transisi CSS agar teks interim muncul instan */
+    #live-text {
+      width: 100%;
+      font-size: var(--font-size);
+      font-weight: 800;
+      line-height: 1.24;
+      letter-spacing: -0.015em;
+      word-break: break-word;
+      color: var(--text-active);
+      text-shadow: var(--text-shadow);
+    }
+    #live-interim {
+      color: var(--text-interim);
+    }
+
+    /* Font & Arah Teks Khusus Bahasa Arab (RTL) */
+    .arabic-text {
+      font-family: 'Amiri', 'Noto Naskh Arabic', 'Segoe UI', Tahoma, serif;
+      letter-spacing: 0;
+      line-height: 1.48;
+    }
+
+    #live-placeholder {
+      display: block;
+      font-size: clamp(20px, 2.1vw, 28px);
+      font-weight: 600;
+      opacity: 0.48;
+      line-height: 1.45;
+      text-shadow: none;
+    }
+
+    /* BAGIAN BAWAH: Ruang Lega & Status Minimal */
+    #bottom-space {
+      width: 92vw;
+      align-self: start;
+      display: flex;
+      justify-content: center;
+      padding-top: 16px;
+    }
+    #sub-status {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--dock-muted);
+      opacity: 0.78;
+      text-align: center;
+    }
+
+    /* KREDIT PEMBUAT HALUS */
+    #creator-credit {
+      position: fixed;
+      bottom: 6px;
+      right: 16px;
+      z-index: 20;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--dock-muted);
+      opacity: 0.52;
+      pointer-events: none;
+      letter-spacing: 0.01em;
+    }
+
+    /* =========================================================
+       FLOATING BOTTOM DOCK TIPIS
+       ========================================================= */
+    #dock-wrap {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 30;
+      width: 96vw;
+      max-width: 1360px;
+    }
+
+    #dock {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 7px;
+      padding: 7px 11px;
+      border-radius: 16px;
+      background: var(--dock-bg);
+      border: 1px solid var(--dock-border);
+      color: var(--dock-text);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.34);
+    }
+
+    .dock-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--dock-border);
+      background: var(--btn-bg);
+      color: var(--dock-text);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      outline: none;
+    }
+    .btn:hover { background: var(--btn-hover); }
+    .btn:active { transform: scale(0.97); }
+
+    .btn-primary {
+      background: #059669;
+      border-color: #10B981;
+      color: #FFFFFF;
+      padding: 6px 13px;
+    }
+    .btn-primary:hover { background: #10B981; }
+
+    .btn-danger {
+      background: #DC2626;
+      border-color: #EF4444;
+      color: #FFFFFF;
+      padding: 6px 13px;
+    }
+    .btn-danger:hover { background: #EF4444; }
+
+    .btn-accent {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+    .btn-pin-active {
+      background: var(--pin-color);
+      border-color: var(--pin-color);
+      color: #09090B;
+    }
+
+    .font-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 5px;
+      border-radius: 10px;
+      border: 1px solid var(--dock-border);
+      background: var(--btn-bg);
+    }
+    .font-btn {
+      padding: 4px 7px;
+      border-radius: 7px;
+      border: none;
+      background: transparent;
+      color: var(--dock-text);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .font-btn:hover { background: var(--btn-hover); }
+
+    .theme-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 8px;
+      border-radius: 10px;
+      border: 1px solid var(--dock-border);
+      background: var(--btn-bg);
+    }
+    .theme-dot {
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      border: 2px solid rgba(148, 163, 184, 0.55);
+      cursor: pointer;
+    }
+    .theme-dot.active {
+      border-color: #38BDF8;
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.45);
+    }
+
+    .badge-count {
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(14, 165, 233, 0.25);
+      color: #38BDF8;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    /* =========================================================
+       MODE BERSIH (H)
+       ========================================================= */
+    body.clean-mode #top-header,
+    body.clean-mode #dock-wrap,
+    body.clean-mode #bottom-space {
+      display: none;
+    }
+    body.clean-mode #stage {
+      padding-top: 24px;
+      padding-bottom: 24px;
+    }
+
+    #restore-clean-btn {
+      display: none;
+      position: fixed;
+      bottom: 26px;
+      right: 16px;
+      z-index: 40;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    body.clean-mode #restore-clean-btn { display: inline-flex; }
+    body.clean-mode.cursor-active #restore-clean-btn,
+    #restore-clean-btn:hover { opacity: 0.88; }
+
+    /* =========================================================
+       BANNER PERINGATAN & TOAST
+       ========================================================= */
+    #error-banner {
+      display: none;
+      position: fixed;
+      top: 62px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 45;
+      width: 92vw;
+      max-width: 720px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: rgba(120, 53, 15, 0.96);
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      color: #FEF3C7;
+      font-size: 13px;
+      line-height: 1.45;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.4);
+    }
+    #error-banner.show { display: flex; }
+
+    #toast {
+      position: fixed;
+      top: 62px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 80;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    #toast.show { opacity: 1; }
+
+    /* =========================================================
+       DRAWER RIWAYAT TRANSKRIP & EKSPOR
+       ========================================================= */
+    #drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 55;
+    }
+    #drawer-backdrop.show { display: block; }
+
+    #drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 100%;
+      max-width: 440px;
+      height: 100vh;
+      z-index: 60;
+      background: var(--drawer-bg);
+      color: var(--dock-text);
+      border-left: 1px solid var(--dock-border);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #drawer.open { transform: translateX(0); }
+
+    .drawer-header {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--dock-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      user-select: text;
+    }
+    .history-card {
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--dock-border);
+      background: var(--btn-bg);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .history-card.pinned {
+      border-color: rgba(250, 204, 21, 0.55);
+      background: var(--pin-bg);
+    }
+    .history-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px;
+      font-size: 11px;
+      color: var(--dock-muted);
+    }
+    .pin-tag {
+      color: var(--pin-color);
+      font-weight: 800;
+    }
+    .drawer-footer {
+      padding: 14px 18px;
+      border-top: 1px solid var(--dock-border);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .drawer-footer .full { grid-column: 1 / -1; }
+
+    /* =========================================================
+       MODAL UMUM (KAMUS, BRANDING, PANDUAN)
+       ========================================================= */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 560px;
+      max-height: 88vh;
+      background: var(--drawer-bg);
+      color: var(--dock-text);
+      border: 1px solid var(--dock-border);
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    }
+    .modal-header {
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--dock-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .modal-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      font-size: 13px;
+      line-height: 1.55;
+      user-select: text;
+    }
+    .modal-footer {
+      padding: 12px 18px;
+      border-top: 1px solid var(--dock-border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex: 1;
+      min-width: 160px;
+    }
+    .form-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--dock-muted);
+    }
+    .form-input {
+      width: 100%;
+      padding: 8px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--dock-border);
+      background: var(--btn-bg);
+      color: var(--dock-text);
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+    .form-input:focus {
+      border-color: var(--accent);
+    }
+
+    .glossary-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 240px;
+      overflow-y: auto;
+    }
+    .glossary-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--dock-border);
+      background: var(--btn-bg);
+      font-size: 12.5px;
+    }
+    .glossary-pair {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .glossary-wrong {
+      text-decoration: line-through;
+      opacity: 0.7;
+    }
+    .glossary-right {
+      font-weight: 800;
+      color: #38BDF8;
+    }
+
+    .kbd {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--dock-border);
+      background: var(--btn-bg);
+      font-family: ui-monospace, monospace;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+    .guide-box {
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--dock-border);
+      background: var(--btn-bg);
+    }
+    .guide-box h4 {
+      font-size: 13px;
+      margin-bottom: 6px;
+      color: #38BDF8;
+    }
+    .guide-box ul {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    @media (max-width: 960px) {
+      .app-title { display: none; }
+      #branding-pill { display: none !important; }
+      .select-compact { max-width: 120px; }
+    }
+  </style>
+</head>
+
+<body data-theme="dark">
+
+  <!-- HEADER TIPIS POJOK ATAS -->
+  <header id="top-header">
+    <!-- Kiri: Status, VU Meter 0ms & Timer -->
+    <div class="header-pill">
+      <span class="app-title">Subtitle Kelas</span>
+      <span class="divider">|</span>
+      <span id="status-dot" class="status-dot"></span>
+      <span id="status-text">Jeda</span>
+      <div class="vu-wrap" title="Level Suara Mikrofon Real-Time (0ms)">
+        <span class="vu-bar" id="vu1"></span>
+        <span class="vu-bar" id="vu2"></span>
+        <span class="vu-bar" id="vu3"></span>
+        <span class="vu-bar" id="vu4"></span>
+        <span class="vu-bar" id="vu5"></span>
+      </div>
+      <span class="divider">|</span>
+      <span id="timer" class="mono">00:00:00</span>
+    </div>
+
+    <!-- Tengah: Identitas Acara / Sekolah (Custom Header) -->
+    <div id="branding-pill" class="header-pill">
+      <img id="brand-logo-img" alt="Logo" />
+      <div class="brand-text-wrap">
+        <span id="brand-title-display"></span>
+        <span id="brand-speaker-display"></span>
+      </div>
+    </div>
+
+    <!-- Kanan: Bahasa, Mikrofon & Panduan Cepat (?) -->
+    <div class="header-pill">
+      <select id="lang-select" class="select-compact" aria-label="Pilih Bahasa" title="Bahasa Pengenalan Suara">
+        <option value="id-ID" selected>🇮🇩 Indonesia</option>
+        <option value="en-US">🇬🇧 English</option>
+        <option value="ar-SA">🇸🇦 العربية (Arab)</option>
+      </select>
+
+      <select id="mic-select" class="select-compact" aria-label="Pilih Mikrofon" title="Pilih Perangkat Mikrofon">
+        <option value="default">🎙️ Mic Default</option>
+      </select>
+
+      <button id="help-btn" class="icon-circle-btn" type="button" title="Panduan Cepat & Pintasan">?</button>
+    </div>
+  </header>
+
+  <!-- BANNER PERINGATAN / DETEKSI BROWSER -->
+  <div id="error-banner" role="alert">
+    <div id="error-msg"></div>
+    <button id="error-close" class="btn" type="button">Tutup</button>
+  </div>
+
+  <!-- TOAST NOTIFIKASI -->
+  <div id="toast"></div>
+
+  <!-- AREA UTAMA ROLL-UP 16:9 -->
+  <main id="stage">
+    <!-- Bagian Atas: Kalimat Sebelumnya yang Ter-Roll ke Atas -->
+    <section id="history-zone" aria-label="Subtitle Sebelumnya"></section>
+
+    <!-- Bagian Tengah: Subtitle Terbaru (Aktif / Live) -->
+    <section id="active-zone" aria-label="Subtitle Terbaru">
+      <span id="active-pin-badge">⭐ Poin Penting</span>
+      <div id="live-text">
+        <span id="live-placeholder">Tekan <strong>Spasi</strong> atau klik <strong>Mulai</strong>, lalu langsung berbicara di depan kelas...</span>
+        <span id="live-interim"></span>
+      </div>
+    </section>
+
+    <!-- Bagian Bawah: Ruang Lega & Status Minimal -->
+    <section id="bottom-space">
+      <div id="sub-status">
+        <span id="sub-status-text">Siap mendengarkan · Tekan P untuk menandai poin penting</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- KREDIT PEMBUAT HALUS -->
+  <div id="creator-credit">Dibuat oleh Yusril · @yusurilu</div>
+
+  <!-- TOMBOL MELAYANG SAMAR SAAT MODE BERSIH -->
+  <button id="restore-clean-btn" class="header-pill" type="button" style="cursor:pointer;">
+    Tampilkan Toolbar (H)
+  </button>
+
+  <!-- FLOATING BOTTOM DOCK -->
+  <div id="dock-wrap">
+    <div id="dock">
+      <!-- Grup 1: Kontrol Mic, Pin & PiP -->
+      <div class="dock-group">
+        <button id="mic-btn" class="btn btn-primary" type="button" title="Mulai / Jeda (Spasi)">
+          <span id="mic-btn-text">Mulai (Spasi)</span>
+        </button>
+        <button id="refresh-mic-btn" class="btn" type="button" title="Segarkan Koneksi Mikrofon (R)">
+          ↻ Mic (R)
+        </button>
+        <button id="pin-btn" class="btn" type="button" title="Tandai Poin Penting (P)">
+          ⭐ Pin (P)
+        </button>
+        <button id="pip-btn" class="btn" type="button" title="Buka Jendela Melayang di atas PowerPoint / Canva">
+          ⧉ Melayang (PiP)
+        </button>
+      </div>
+
+      <!-- Grup 2: Ukuran Huruf & 4 Preset Tema -->
+      <div class="dock-group">
+        <div class="font-control" title="Ukuran Huruf Subtitle (36px - 110px)">
+          <button id="font-dec" class="font-btn" type="button">A−</button>
+          <span id="font-label" class="mono" style="font-size:11.5px;font-weight:800;min-width:38px;text-align:center;">64px</span>
+          <button id="font-inc" class="font-btn" type="button">A+</button>
+        </div>
+
+        <div class="theme-dots" title="Pilih 4 Preset Tema">
+          <button class="theme-dot active" data-theme-val="dark" style="background:#070B14;" title="Gelap Standar"></button>
+          <button class="theme-dot" data-theme-val="high-contrast" style="background:linear-gradient(135deg,#000000 50%,#FFE600 50%);" title="Kontras Tinggi (Hitam/Kuning)"></button>
+          <button class="theme-dot" data-theme-val="light" style="background:#F8FAFC;" title="Mode Terang"></button>
+          <button class="theme-dot" data-theme-val="chroma" style="background:#00FF00;" title="Chroma Key Hijau (OBS)"></button>
+        </div>
+      </div>
+
+      <!-- Grup 3: Kamus, Branding, Bersih, Riwayat & Penuh -->
+      <div class="dock-group">
+        <button id="glossary-btn" class="btn" type="button" title="Kamus Koreksi Otomatis">
+          📖 Kamus
+        </button>
+        <button id="branding-btn" class="btn" type="button" title="Identitas Acara / Sekolah">
+          🏷️ Header
+        </button>
+        <button id="clear-screen-btn" class="btn" type="button" title="Bersihkan Layar (Riwayat Tetap Aman)">
+          Hapus Layar
+        </button>
+        <button id="open-drawer-btn" class="btn" type="button" title="Riwayat & Ekspor (.txt, .srt, WA, AI)">
+          <span>Riwayat</span>
+          <span id="history-count" class="badge-count">0</span>
+        </button>
+        <button id="clean-btn" class="btn" type="button" title="Mode Bersih (H)">
+          Bersih (H)
+        </button>
+        <button id="fs-btn" class="btn" type="button" title="Layar Penuh (F)">
+          Penuh (F)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PANEL SAMPING (SLIDE-OVER) RIWAYAT & EKSPOR -->
+  <div id="drawer-backdrop"></div>
+  <aside id="drawer" aria-label="Riwayat Transkrip">
+    <div class="drawer-header">
+      <div>
+        <div style="font-weight:800;font-size:15px;">Riwayat &amp; Ekspor Transkrip</div>
+        <div style="font-size:11px;opacity:0.7;">Otomatis tercatat dengan stempel waktu</div>
+      </div>
+      <button id="close-drawer-btn" class="btn" type="button">Tutup</button>
+    </div>
+
+    <div id="drawer-body" class="drawer-body">
+      <div id="drawer-empty" style="text-align:center;opacity:0.55;margin-top:42px;font-size:13px;">
+        Belum ada kalimat yang tercatat.
+      </div>
+    </div>
+
+    <div class="drawer-footer">
+      <button id="download-txt-btn" class="btn btn-accent" type="button">⬇ Unduh .txt</button>
+      <button id="download-srt-btn" class="btn btn-accent" type="button">⬇ Unduh .srt</button>
+      <button id="copy-wa-btn" class="btn" type="button">📋 Salin Format WA</button>
+      <button id="copy-ai-btn" class="btn" type="button">✨ Salin + Prompt AI</button>
+      <button id="clear-all-btn" class="btn full" type="button" style="color:#F87171;">Hapus Layar &amp; Semua Riwayat</button>
+    </div>
+  </aside>
+
+  <!-- MODAL 1: KAMUS KOREKSI OTOMATIS (CUSTOM GLOSSARY) -->
+  <div id="glossary-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <div style="font-weight:800;font-size:15px;">📖 Kamus Koreksi Otomatis</div>
+          <div style="font-size:11.5px;opacity:0.7;">Otomatis mengganti istilah yang sering salah tangkap secara real-time</div>
+        </div>
+        <button class="btn modal-close-btn" type="button">Tutup</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="glossary-wrong-input">Kata Salah (dari mic)</label>
+            <input id="glossary-wrong-input" class="form-input" type="text" placeholder="Contoh: budi utama" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="glossary-right-input">Kata Benar (tampil di layar)</label>
+            <input id="glossary-right-input" class="form-input" type="text" placeholder="Contoh: Budi Utomo" />
+          </div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;">
+          <button id="glossary-add-btn" class="btn btn-primary" type="button">+ Tambah ke Kamus</button>
+        </div>
+        <div id="glossary-list" class="glossary-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: BRANDING / IDENTITAS ACARA & SEKOLAH -->
+  <div id="branding-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <div style="font-weight:800;font-size:15px;">🏷️ Identitas Acara / Sekolah</div>
+          <div style="font-size:11.5px;opacity:0.7;">Tampil rapi di bagian atas layar &amp; otomatis masuk ke file ekspor</div>
+        </div>
+        <button class="btn modal-close-btn" type="button">Tutup</button>
+      </div>
+      <div class="modal-body">
+        <label style="display:flex;align-items:center;gap:8px;font-weight:700;cursor:pointer;">
+          <input id="brand-enabled-input" type="checkbox" style="width:16px;height:16px;" />
+          Tampilkan Header Identitas di Atas Layar
+        </label>
+        <div class="form-group">
+          <label class="form-label" for="brand-title-input">Judul Materi / Kajian / Acara</label>
+          <input id="brand-title-input" class="form-input" type="text" placeholder="Contoh: IPS Kelas VIII — Pergerakan Nasional" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="brand-speaker-input">Nama Pembicara / Guru</label>
+          <input id="brand-speaker-input" class="form-input" type="text" placeholder="Contoh: Ust. / Bpk. Yusril" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="brand-logo-input">Logo Sekolah / Lembaga (Opsional, maks 300KB)</label>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <input id="brand-logo-input" class="form-input" type="file" accept="image/*" style="flex:1;" />
+            <button id="brand-logo-clear" class="btn" type="button" style="color:#F87171;">Hapus Logo</button>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="branding-save-btn" class="btn btn-primary" type="button">Simpan Identitas</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: PANDUAN CEPAT (?) -->
+  <div id="help-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <div style="font-weight:800;font-size:15px;">❓ Panduan Cepat Subtitle Kelas</div>
+          <div style="font-size:11.5px;opacity:0.7;">Tips agar hasil maksimal di proyektor &amp; papan tulis digital</div>
+        </div>
+        <button class="btn modal-close-btn" type="button">Tutup</button>
+      </div>
+      <div class="modal-body">
+        <div class="guide-box">
+          <h4>🚀 Cara Pakai Singkat</h4>
+          <ul>
+            <li>Buka di <strong>Google Chrome</strong> atau <strong>Microsoft Edge</strong> dan izinkan akses mikrofon.</li>
+            <li>Pilih bahasa (Indonesia, English, atau Arab RTL) dan perangkat mikrofon di pojok kanan atas.</li>
+            <li>Klik <strong>⧉ Melayang (PiP)</strong> untuk memunculkan pita subtitle tipis yang selalu di depan slide <strong>PowerPoint / Canva</strong>.</li>
+            <li>Gunakan <strong>mic clip-on / wireless</strong> agar suara guru jernih dan tidak tercampur suara siswa.</li>
+          </ul>
+        </div>
+
+        <div class="guide-box">
+          <h4>⌨️ Pintasan Keyboard</h4>
+          <ul>
+            <li><span class="kbd">Spasi</span> — Mulai / Jeda mikrofon</li>
+            <li><span class="kbd">P</span> — Tandai poin penting (sorotan emas + label <code>[PENTING]</code>)</li>
+            <li><span class="kbd">F</span> — Layar Penuh (Fullscreen)</li>
+            <li><span class="kbd">H</span> — Mode Bersih (sembunyikan semua toolbar)</li>
+            <li><span class="kbd">R</span> — Segarkan koneksi mikrofon jika terasa melambat</li>
+            <li><span class="kbd">+</span> / <span class="kbd">-</span> — Perbesar / perkecil ukuran huruf</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================
+      // KONSTANTA & PREFERENSI LOCALSTORAGE
+      // =========================================================
+      const STORAGE_KEY = 'subtitle_kelas_prefs_v2';
+      const MAX_VISIBLE_ROLLED_LINES = 5;
+      const MAX_INTERIM_WORDS = 24;
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+      const DEFAULT_PREFS = {
+        theme: 'dark',
+        fontSize: 64,
+        lang: 'id-ID',
+        glossary: [
+          { wrong: 'budi utama', right: 'Budi Utomo' },
+          { wrong: 'in flasi', right: 'inflasi' },
+          { wrong: 'assalamualaikum', right: 'Assalamu’alaikum' }
+        ],
+        branding: {
+          enabled: false,
+          title: '',
+          speaker: '',
+          logoDataUrl: ''
+        }
+      };
+
+      function loadPrefs() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return JSON.parse(JSON.stringify(DEFAULT_PREFS));
+          const parsed = JSON.parse(raw);
+          return {
+            theme: parsed.theme || DEFAULT_PREFS.theme,
+            fontSize: Number(parsed.fontSize) || DEFAULT_PREFS.fontSize,
+            lang: parsed.lang || DEFAULT_PREFS.lang,
+            glossary: Array.isArray(parsed.glossary) ? parsed.glossary : DEFAULT_PREFS.glossary,
+            branding: Object.assign({}, DEFAULT_PREFS.branding, parsed.branding || {})
+          };
+        } catch (e) {
+          return JSON.parse(JSON.stringify(DEFAULT_PREFS));
+        }
+      }
+
+      let prefs = loadPrefs();
+
+      function savePrefs() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(prefs));
+        } catch (e) {
+          // Abaikan jika penyimpanan penuh atau dibatasi browser
+        }
+      }
+
+      // =========================================================
+      // ELEMEN DOM
+      // =========================================================
+      const root = document.documentElement;
+      const body = document.body;
+      const historyZone = document.getElementById('history-zone');
+      const activeZone = document.getElementById('active-zone');
+      const liveText = document.getElementById('live-text');
+      const livePlaceholder = document.getElementById('live-placeholder');
+      const liveInterim = document.getElementById('live-interim');
+      const subStatusText = document.getElementById('sub-status-text');
+
+      const statusDot = document.getElementById('status-dot');
+      const statusText = document.getElementById('status-text');
+      const timerEl = document.getElementById('timer');
+      const vuBars = [1, 2, 3, 4, 5].map((n) => document.getElementById('vu' + n));
+
+      const brandingPill = document.getElementById('branding-pill');
+      const brandLogoImg = document.getElementById('brand-logo-img');
+      const brandTitleDisplay = document.getElementById('brand-title-display');
+      const brandSpeakerDisplay = document.getElementById('brand-speaker-display');
+
+      const langSelect = document.getElementById('lang-select');
+      const micSelect = document.getElementById('mic-select');
+      const helpBtn = document.getElementById('help-btn');
+
+      const micBtn = document.getElementById('mic-btn');
+      const micBtnText = document.getElementById('mic-btn-text');
+      const refreshMicBtn = document.getElementById('refresh-mic-btn');
+      const pinBtn = document.getElementById('pin-btn');
+      const pipBtn = document.getElementById('pip-btn');
+
+      const fontDec = document.getElementById('font-dec');
+      const fontInc = document.getElementById('font-inc');
+      const fontLabel = document.getElementById('font-label');
+      const themeDots = document.querySelectorAll('.theme-dot');
+
+      const glossaryBtn = document.getElementById('glossary-btn');
+      const brandingBtn = document.getElementById('branding-btn');
+      const clearScreenBtn = document.getElementById('clear-screen-btn');
+      const openDrawerBtn = document.getElementById('open-drawer-btn');
+      const historyCountEl = document.getElementById('history-count');
+      const cleanBtn = document.getElementById('clean-btn');
+      const restoreCleanBtn = document.getElementById('restore-clean-btn');
+      const fsBtn = document.getElementById('fs-btn');
+
+      // Drawer
+      const drawerBackdrop = document.getElementById('drawer-backdrop');
+      const drawer = document.getElementById('drawer');
+      const closeDrawerBtn = document.getElementById('close-drawer-btn');
+      const drawerBody = document.getElementById('drawer-body');
+      const drawerEmpty = document.getElementById('drawer-empty');
+      const downloadTxtBtn = document.getElementById('download-txt-btn');
+      const downloadSrtBtn = document.getElementById('download-srt-btn');
+      const copyWaBtn = document.getElementById('copy-wa-btn');
+      const copyAiBtn = document.getElementById('copy-ai-btn');
+      const clearAllBtn = document.getElementById('clear-all-btn');
+
+      // Modals
+      const glossaryModal = document.getElementById('glossary-modal');
+      const glossaryWrongInput = document.getElementById('glossary-wrong-input');
+      const glossaryRightInput = document.getElementById('glossary-right-input');
+      const glossaryAddBtn = document.getElementById('glossary-add-btn');
+      const glossaryList = document.getElementById('glossary-list');
+
+      const brandingModal = document.getElementById('branding-modal');
+      const brandEnabledInput = document.getElementById('brand-enabled-input');
+      const brandTitleInput = document.getElementById('brand-title-input');
+      const brandSpeakerInput = document.getElementById('brand-speaker-input');
+      const brandLogoInput = document.getElementById('brand-logo-input');
+      const brandLogoClear = document.getElementById('brand-logo-clear');
+      const brandingSaveBtn = document.getElementById('branding-save-btn');
+
+      const helpModal = document.getElementById('help-modal');
+
+      const errorBanner = document.getElementById('error-banner');
+      const errorMsg = document.getElementById('error-msg');
+      const errorClose = document.getElementById('error-close');
+      const toastEl = document.getElementById('toast');
+
+      // =========================================================
+      // STATE RUNTIME
+      // =========================================================
+      let recognition = null;
+      let isRecording = false;
+      let isStartingRecording = false;
+      let isRecognitionActive = false;
+      let isRestarting = false;
+      let restartTimer = null;
+
+      let audioStream = null;
+      let audioContext = null;
+      let analyserNode = null;
+      let vuRafId = null;
+      let currentAudioLevel = 0;
+
+      let watchdogInterval = null;
+      let lastSpeechEventAt = 0;
+      let loudSinceAt = 0;
+
+      let elapsedSeconds = 0;
+      let timerInterval = null;
+
+      let transcriptHistory = [];
+      let isNextPinned = false;
+      let currentInterimText = '';
+      let lastFinalText = '';
+
+      let pipWindow = null;
+      let toastTimer = null;
+      let cursorTimer = null;
+      let pendingLogoDataUrl = prefs.branding.logoDataUrl || '';
+
+      // =========================================================
+      // UTILITAS UMUM
+      // =========================================================
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove('show');
+        }, 2300);
+      }
+
+      function showError(msg) {
+        errorMsg.innerHTML = msg;
+        errorBanner.classList.add('show');
+      }
+
+      function hideError() {
+        errorBanner.classList.remove('show');
+      }
+
+      function setStatus(dotClass, label, subLabel) {
+        statusDot.className = 'status-dot' + (dotClass ? ' ' + dotClass : '');
+        statusText.textContent = label;
+        if (subLabel) subStatusText.textContent = subLabel;
+      }
+
+      function pad2(n) {
+        return String(n).padStart(2, '0');
+      }
+
+      function formatDuration(sec) {
+        const h = Math.floor(sec / 3600);
+        const m = Math.floor((sec % 3600) / 60);
+        const s = sec % 60;
+        return pad2(h) + ':' + pad2(m) + ':' + pad2(s);
+      }
+
+      function formatSrtTime(sec) {
+        const h = Math.floor(sec / 3600);
+        const m = Math.floor((sec % 3600) / 60);
+        const s = Math.floor(sec % 60);
+        return pad2(h) + ':' + pad2(m) + ':' + pad2(s) + ',000';
+      }
+
+      function formatClockNow() {
+        const d = new Date();
+        return pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds());
+      }
+
+      function isArabicLang(code) {
+        return String(code || '').toLowerCase().startsWith('ar');
+      }
+
+      function escapeRegex(str) {
+        return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      }
+
+      function applyGlossary(text) {
+        if (!text || !prefs.glossary.length) return text;
+        let out = text;
+        for (let i = 0; i < prefs.glossary.length; i++) {
+          const item = prefs.glossary[i];
+          if (!item.wrong || !item.right) continue;
+          try {
+            const pattern = new RegExp('\\b' + escapeRegex(item.wrong.trim()) + '\\b', 'gi');
+            out = out.replace(pattern, item.right.trim());
+          } catch (e) {
+            // Abaikan jika pola tidak valid
+          }
+        }
+        return out;
+      }
+
+      function copyTextToClipboard(text) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.top = '-9999px';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          return ok;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function downloadFile(filename, content, mimeType) {
+        const blob = new Blob(['\uFEFF' + content], { type: mimeType + ';charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      // =========================================================
+      // TEMA, FONT, BAHASA & BRANDING
+      // =========================================================
+      function applyTheme(themeVal) {
+        prefs.theme = themeVal;
+        body.setAttribute('data-theme', themeVal);
+        themeDots.forEach((dot) => {
+          dot.classList.toggle('active', dot.getAttribute('data-theme-val') === themeVal);
+        });
+        savePrefs();
+        syncPiP();
+      }
+
+      function applyFontSize(size) {
+        const clamped = Math.max(36, Math.min(110, size));
+        prefs.fontSize = clamped;
+        root.style.setProperty('--font-size', clamped + 'px');
+        fontLabel.textContent = clamped + 'px';
+        savePrefs();
+      }
+
+      function applyLangDirection(langCode) {
+        const rtl = isArabicLang(langCode);
+        liveText.setAttribute('dir', rtl ? 'rtl' : 'ltr');
+        liveText.classList.toggle('arabic-text', rtl);
+        if (rtl) {
+          livePlaceholder.innerHTML = 'اضغط <strong>Spasi</strong> أو انقر <strong>Mulai</strong> ثم ابدأ التحدث...';
+        } else {
+          livePlaceholder.innerHTML = 'Tekan <strong>Spasi</strong> atau klik <strong>Mulai</strong>, lalu langsung berbicara di depan kelas...';
+        }
+        syncPiP();
+      }
+
+      function applyBranding() {
+        const b = prefs.branding;
+        const hasContent = Boolean(b.title || b.speaker || b.logoDataUrl);
+        if (b.enabled && hasContent) {
+          brandingPill.classList.add('show');
+          brandTitleDisplay.textContent = b.title || '';
+          brandSpeakerDisplay.textContent = b.speaker || '';
+          if (b.logoDataUrl) {
+            brandLogoImg.src = b.logoDataUrl;
+            brandLogoImg.classList.add('show');
+          } else {
+            brandLogoImg.removeAttribute('src');
+            brandLogoImg.classList.remove('show');
+          }
+        } else {
+          brandingPill.classList.remove('show');
+        }
+      }
+
+      function updatePinUI() {
+        activeZone.classList.toggle('pinned-active', isNextPinned);
+        pinBtn.classList.toggle('btn-pin-active', isNextPinned);
+        syncPiP();
+      }
+
+      function togglePin() {
+        isNextPinned = !isNextPinned;
+        updatePinUI();
+        showToast(isNextPinned ? '⭐ Kalimat aktif ditandai Poin Penting' : 'Penanda Poin Penting dimatikan');
+      }
+
+      // =========================================================
+      // RENDERING SUBTITLE (ROLL-UP + ZERO-LAG INTERIM)
+      // =========================================================
+      function updateLiveInterim(rawText) {
+        let cleaned = applyGlossary((rawText || '').trim());
+        if (cleaned) {
+          const words = cleaned.split(/\s+/);
+          if (words.length > MAX_INTERIM_WORDS) {
+            cleaned = '… ' + words.slice(-MAX_INTERIM_WORDS).join(' ');
+          }
+          livePlaceholder.style.display = 'none';
+          liveInterim.textContent = cleaned;
+          currentInterimText = cleaned;
+        } else {
+          liveInterim.textContent = '';
+          currentInterimText = '';
+          if (historyZone.children.length === 0) {
+            livePlaceholder.style.display = 'block';
+          }
+        }
+        syncPiP();
+      }
+
+      function commitFinalSentence(rawText) {
+        const cleaned = applyGlossary((rawText || '').trim());
+        if (!cleaned) return;
+
+        const langCode = langSelect.value;
+        const rtl = isArabicLang(langCode);
+        const pinned = isNextPinned;
+
+        // 1. Roll-up ke zona atas dengan animasi halus
+        livePlaceholder.style.display = 'none';
+        const lineEl = document.createElement('div');
+        lineEl.className = 'rolled-line entering' + (rtl ? ' arabic-text' : '') + (pinned ? ' pinned' : '');
+        lineEl.setAttribute('dir', rtl ? 'rtl' : 'ltr');
+        lineEl.textContent = (pinned ? '⭐ ' : '') + cleaned;
+        historyZone.appendChild(lineEl);
+
+        requestAnimationFrame(() => {
+          lineEl.classList.remove('entering');
+        });
+
+        while (historyZone.children.length > MAX_VISIBLE_ROLLED_LINES) {
+          historyZone.removeChild(historyZone.firstElementChild);
+        }
+
+        // 2. Simpan ke riwayat transkrip
+        const entry = {
+          id: Date.now() + Math.random(),
+          clock: formatClockNow(),
+          elapsedSec: elapsedSeconds,
+          lang: langCode,
+          text: cleaned,
+          pinned: pinned
+        };
+        transcriptHistory.push(entry);
+        lastFinalText = cleaned;
+        historyCountEl.textContent = String(transcriptHistory.length);
+        appendHistoryCard(entry);
+
+        // 3. Reset baris interim & status pin setelah kalimat selesai
+        updateLiveInterim('');
+        if (isNextPinned) {
+          isNextPinned = false;
+          updatePinUI();
+        }
+        syncPiP();
+      }
+
+      function appendHistoryCard(entry) {
+        drawerEmpty.style.display = 'none';
+        const card = document.createElement('div');
+        const rtl = isArabicLang(entry.lang);
+        card.className = 'history-card' + (entry.pinned ? ' pinned' : '');
+
+        const meta = document.createElement('div');
+        meta.className = 'history-meta';
+        meta.innerHTML =
+          '<span class="mono">' + entry.clock + ' · ' + formatDuration(entry.elapsedSec) + '</span>' +
+          (entry.pinned ? '<span class="pin-tag">⭐ PENTING</span>' : '<span>' + entry.lang + '</span>');
+
+        const bodyEl = document.createElement('div');
+        bodyEl.setAttribute('dir', rtl ? 'rtl' : 'ltr');
+        if (rtl) bodyEl.className = 'arabic-text';
+        bodyEl.textContent = entry.text;
+
+        card.appendChild(meta);
+        card.appendChild(bodyEl);
+        drawerBody.appendChild(card);
+        drawerBody.scrollTop = drawerBody.scrollHeight;
+      }
+
+      // =========================================================
+      // VU METER 0MS & PERANGKAT MIKROFON (WEB AUDIO API)
+      // =========================================================
+      async function populateMicrophones() {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) return;
+        try {
+          const devices = await navigator.mediaDevices.enumerateDevices();
+          const audioInputs = devices.filter((d) => d.kind === 'audioinput');
+          const prevVal = micSelect.value;
+          micSelect.innerHTML = '<option value="default">🎙️ Mic Default</option>';
+          audioInputs.forEach((dev, idx) => {
+            if (dev.deviceId === 'default') return;
+            const opt = document.createElement('option');
+            opt.value = dev.deviceId;
+            opt.textContent = '🎙️ ' + (dev.label || 'Mikrofon ' + (idx + 1));
+            micSelect.appendChild(opt);
+          });
+          if (Array.from(micSelect.options).some((o) => o.value === prevVal)) {
+            micSelect.value = prevVal;
+          }
+        } catch (e) {
+          // Abaikan jika izin belum diberikan
+        }
+      }
+
+      async function startAudioMonitor() {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
+        stopAudioMonitor();
+        try {
+          const selectedId = micSelect.value;
+          const constraints = {
+            audio: selectedId && selectedId !== 'default'
+              ? { deviceId: { exact: selectedId }, echoCancellation: true, noiseSuppression: true }
+              : { echoCancellation: true, noiseSuppression: true }
+          };
+          audioStream = await navigator.mediaDevices.getUserMedia(constraints);
+          populateMicrophones();
+
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          audioContext = new AudioCtx();
+          const source = audioContext.createMediaStreamSource(audioStream);
+          analyserNode = audioContext.createAnalyser();
+          analyserNode.fftSize = 256;
+          source.connect(analyserNode);
+
+          const dataArr = new Uint8Array(analyserNode.frequencyBinCount);
+          const multipliers = [0.65, 0.9, 1.15, 0.85, 0.6];
+
+          const tickVU = () => {
+            if (!analyserNode) return;
+            analyserNode.getByteFrequencyData(dataArr);
+            let sum = 0;
+            for (let i = 0; i < dataArr.length; i++) sum += dataArr[i];
+            const avg = sum / dataArr.length;
+            currentAudioLevel = avg;
+
+            for (let b = 0; b < vuBars.length; b++) {
+              const h = Math.max(4, Math.min(16, Math.round((avg / 60) * 16 * multipliers[b])));
+              vuBars[b].style.height = h + 'px';
+            }
+            vuRafId = requestAnimationFrame(tickVU);
+          };
+          tickVU();
+        } catch (err) {
+          // Jika ditolak, SpeechRecognition akan menampilkan error yang sesuai
+        }
+      }
+
+      function stopAudioMonitor() {
+        if (vuRafId) {
+          cancelAnimationFrame(vuRafId);
+          vuRafId = null;
+        }
+        currentAudioLevel = 0;
+        vuBars.forEach((bar) => {
+          bar.style.height = '4px';
+        });
+        if (audioContext) {
+          try { audioContext.close(); } catch (e) {}
+          audioContext = null;
+          analyserNode = null;
+        }
+        if (audioStream) {
+          audioStream.getTracks().forEach((t) => t.stop());
+          audioStream = null;
+        }
+      }
+
+      // =========================================================
+      // SPEECH RECOGNITION (ANTI-LAG & ANTI-INVALIDSTATEERROR)
+      // =========================================================
+      function initRecognition() {
+        if (!SpeechRecognition) return null;
+        const rec = new SpeechRecognition();
+        rec.continuous = true;
+        rec.interimResults = true;
+        rec.maxAlternatives = 1;
+        rec.lang = langSelect.value;
+
+        rec.onstart = () => {
+          isRecognitionActive = true;
+          isRestarting = false;
+          lastSpeechEventAt = Date.now();
+          hideError();
+          setStatus('listening', 'Aktif', 'Sedang mendengarkan · Tekan P untuk menandai poin penting');
+        };
+
+        rec.onspeechstart = () => {
+          lastSpeechEventAt = Date.now();
+          setStatus('processing', 'Menangkap...', 'Menerima suara secara langsung...');
+        };
+
+        rec.onresult = (event) => {
+          lastSpeechEventAt = Date.now();
+          loudSinceAt = 0;
+          let interimBuf = '';
+          let finalBuf = '';
+
+          for (let i = event.resultIndex; i < event.results.length; i++) {
+            const res = event.results[i];
+            const text = res[0] ? res[0].transcript : '';
+            if (res.isFinal) {
+              finalBuf += text + ' ';
+            } else {
+              interimBuf += text;
+            }
+          }
+
+          if (finalBuf.trim()) {
+            commitFinalSentence(finalBuf.trim());
+          }
+          if (interimBuf.trim()) {
+            updateLiveInterim(interimBuf);
+          } else if (finalBuf.trim()) {
+            updateLiveInterim('');
+          }
+          setStatus('listening', 'Aktif', 'Sedang mendengarkan · Tekan P untuk menandai poin penting');
+        };
+
+        rec.onerror = (event) => {
+          const code = event.error;
+          if (code === 'not-allowed' || code === 'service-not-allowed') {
+            stopRecording();
+            showError('<strong>Izin Mikrofon Ditolak:</strong> Klik ikon gembok/mikrofon di address bar browser, pilih <strong>Izinkan (Allow)</strong>, lalu klik <strong>Mulai</strong> lagi.');
+            setStatus('error', 'Izin Ditolak', 'Izinkan akses mikrofon di browser');
+          } else if (code === 'network') {
+            showError('<strong>Koneksi Terputus:</strong> Pengenalan suara membutuhkan koneksi internet stabil di Chrome/Edge.');
+            setStatus('error', 'Offline', 'Periksa koneksi internet Anda');
+          } else if (code === 'no-speech' || code === 'aborted') {
+            // Normal saat jeda bicara atau refresh
+          }
+        };
+
+        rec.onend = () => {
+          isRecognitionActive = false;
+          isRestarting = false;
+          if (isRecording) {
+            clearTimeout(restartTimer);
+            restartTimer = setTimeout(() => {
+              if (isRecording && !isRestarting && !isRecognitionActive) {
+                isRestarting = true;
+                safeStartRecognition();
+              }
+            }, 80);
+          } else {
+            setStatus('', 'Jeda', 'Dijeda · Tekan Spasi untuk melanjutkan');
+          }
+        };
+
+        return rec;
+      }
+
+      function safeStartRecognition() {
+        if (!recognition || !isRecording || isRecognitionActive) {
+          isRestarting = false;
+          return;
+        }
+        try {
+          isRecognitionActive = true;
+          const maybePromise = recognition.start();
+          // Antisipasi jika implementasi browser mengembalikan Promise
+          if (maybePromise && typeof maybePromise.catch === 'function') {
+            maybePromise.catch((err) => {
+              isRestarting = false;
+              if (!err || err.name !== 'InvalidStateError') {
+                isRecognitionActive = false;
+              }
+            });
+          }
+        } catch (err) {
+          isRestarting = false;
+          if (!err || err.name !== 'InvalidStateError') {
+            isRecognitionActive = false;
+          }
+        }
+      }
+
+      function startWatchdog() {
+        stopWatchdog();
+        watchdogInterval = setInterval(() => {
+          if (!isRecording) return;
+          const now = Date.now();
+          if (currentAudioLevel > 18) {
+            if (!loudSinceAt) loudSinceAt = now;
+            if (now - loudSinceAt > 7000 && now - lastSpeechEventAt > 7000) {
+              loudSinceAt = 0;
+              softRefreshMic(true);
+            }
+          } else {
+            loudSinceAt = 0;
+          }
+        }, 1500);
+      }
+
+      function stopWatchdog() {
+        if (watchdogInterval) {
+          clearInterval(watchdogInterval);
+          watchdogInterval = null;
+        }
+        loudSinceAt = 0;
+      }
+
+      async function startRecording() {
+        if (!SpeechRecognition || isRecording || isStartingRecording) return;
+        isStartingRecording = true;
+
+        try {
+          if (!recognition) {
+            recognition = initRecognition();
+            if (!recognition) return;
+          }
+
+          isRecording = true;
+          lastSpeechEventAt = Date.now();
+          micBtn.className = 'btn btn-danger';
+          micBtnText.textContent = 'Jeda (Spasi)';
+
+          await startAudioMonitor();
+
+          // Cegah start jika pengguna keburu menekan Jeda saat menunggu izin mic
+          if (!isRecording) return;
+
+          recognition.lang = langSelect.value;
+          safeStartRecognition();
+
+          startWatchdog();
+          if (!timerInterval) {
+            timerInterval = setInterval(() => {
+              elapsedSeconds += 1;
+              timerEl.textContent = formatDuration(elapsedSeconds);
+            }, 1000);
+          }
+          syncPiP();
+        } catch (err) {
+          isRecognitionActive = false;
+        } finally {
+          isStartingRecording = false;
+        }
+      }
+
+      function stopRecording() {
+        isRecording = false;
+        isRestarting = false;
+        clearTimeout(restartTimer);
+        stopWatchdog();
+        stopAudioMonitor();
+
+        if (recognition && isRecognitionActive) {
+          try { recognition.stop(); } catch (e) {}
+        }
+        isRecognitionActive = false;
+
+        clearInterval(timerInterval);
+        timerInterval = null;
+
+        updateLiveInterim('');
+        micBtn.className = 'btn btn-primary';
+        micBtnText.textContent = transcriptHistory.length > 0 ? 'Lanjut (Spasi)' : 'Mulai (Spasi)';
+        setStatus('', 'Jeda', 'Dijeda · Tekan Spasi untuk melanjutkan');
+        syncPiP();
+      }
+
+      function softRefreshMic(isSilentAuto) {
+        if (!isRecording) {
+          startRecording();
+          return;
+        }
+        if (!isSilentAuto) showToast('Menyegarkan koneksi mikrofon...');
+        clearTimeout(restartTimer);
+        if (recognition && isRecognitionActive) {
+          try { recognition.abort(); } catch (e) {}
+        } else {
+          safeStartRecognition();
+        }
+      }
+
+      // =========================================================
+      // MODE JENDELA MELAYANG (DOCUMENT PICTURE-IN-PICTURE)
+      // =========================================================
+      async function togglePiP() {
+        if (pipWindow && !pipWindow.closed) {
+          pipWindow.close();
+          pipWindow = null;
+          pipBtn.classList.remove('btn-accent');
+          return;
+        }
+
+        if (!('documentPictureInPicture' in window)) {
+          showError('<strong>Fitur Melayang (PiP)</strong> hanya didukung di <strong>Google Chrome / Microsoft Edge</strong> versi terbaru pada jendela utama (di luar iframe preview).');
+          return;
+        }
+
+        try {
+          pipWindow = await window.documentPictureInPicture.requestWindow({
+            width: 920,
+            height: 155
+          });
+
+          const doc = pipWindow.document;
+          doc.title = 'Subtitle Melayang — Subtitle Kelas';
+          doc.head.innerHTML =
+            '<style>' +
+            '*{box-sizing:border-box;margin:0;padding:0;}' +
+            'body{width:100vw;height:100vh;overflow:hidden;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#070B14;color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:12px 20px;text-align:center;}' +
+            '#pip-prev{font-size:15px;opacity:0.65;margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;}' +
+            '#pip-live{font-size:30px;font-weight:800;line-height:1.25;color:#FDE047;max-width:100%;word-break:break-word;}' +
+            '#pip-live.final{color:#FFFFFF;}' +
+            '#pip-live.pinned{color:#FACC15;}' +
+            '.rtl{direction:rtl;font-family:Tahoma,serif;}' +
+            '</style>';
+
+          doc.body.innerHTML =
+            '<div id="pip-prev"></div>' +
+            '<div id="pip-live">Subtitle melayang aktif...</div>';
+
+          pipBtn.classList.add('btn-accent');
+          syncPiP();
+
+          pipWindow.addEventListener('pagehide', () => {
+            pipWindow = null;
+            pipBtn.classList.remove('btn-accent');
+          });
+        } catch (err) {
+          showError('Gagal membuka jendela melayang. Pastikan dibuka langsung di <strong>Chrome / Edge</strong> (bukan di dalam iframe terbatas).');
+        }
+      }
+
+      function syncPiP() {
+        if (!pipWindow || pipWindow.closed) return;
+        try {
+          const doc = pipWindow.document;
+          const prevEl = doc.getElementById('pip-prev');
+          const liveEl = doc.getElementById('pip-live');
+          if (!prevEl || !liveEl) return;
+
+          const rtl = isArabicLang(langSelect.value);
+          prevEl.className = rtl ? 'rtl' : '';
+          prevEl.textContent = lastFinalText || (isRecording ? 'Mendengarkan...' : 'Dijeda');
+
+          if (currentInterimText) {
+            liveEl.className = (rtl ? 'rtl ' : '') + (isNextPinned ? 'pinned' : '');
+            liveEl.textContent = (isNextPinned ? '⭐ ' : '') + currentInterimText;
+          } else if (lastFinalText) {
+            liveEl.className = 'final' + (rtl ? ' rtl' : '');
+            liveEl.textContent = lastFinalText;
+          } else {
+            liveEl.className = 'final';
+            liveEl.textContent = isRecording ? 'Silakan berbicara...' : 'Tekan Spasi di jendela utama untuk mulai';
+          }
+        } catch (e) {
+          // Abaikan jika jendela baru ditutup
+        }
+      }
+
+      // =========================================================
+      // EKSPOR TRANSKRIP (.TXT, .SRT, WA, PROMPT AI)
+      // =========================================================
+      function buildHeaderMetaText() {
+        const lines = [];
+        lines.push('=== TRANSKRIP SUBTITLE KELAS ===');
+        if (prefs.branding.title) lines.push('Materi/Acara : ' + prefs.branding.title);
+        if (prefs.branding.speaker) lines.push('Pembicara    : ' + prefs.branding.speaker);
+        lines.push('Tanggal      : ' + new Date().toLocaleDateString('id-ID', { dateStyle: 'full' }));
+        lines.push('Durasi Sesi  : ' + formatDuration(elapsedSeconds));
+        lines.push('================================\n');
+        return lines.join('\n');
+      }
+
+      function exportTxt() {
+        if (!transcriptHistory.length) {
+          showToast('Belum ada transkrip untuk diunduh.');
+          return;
+        }
+        const bodyTxt = transcriptHistory.map((item) => {
+          const pinTag = item.pinned ? ' [PENTING]' : '';
+          return '[' + item.clock + ']' + pinTag + ' ' + item.text;
+        }).join('\n');
+        const dateStamp = new Date().toISOString().slice(0, 10);
+        downloadFile('transkrip-kelas-' + dateStamp + '.txt', buildHeaderMetaText() + bodyTxt, 'text/plain');
+        showToast('File .txt berhasil diunduh!');
+      }
+
+      function exportSrt() {
+        if (!transcriptHistory.length) {
+          showToast('Belum ada transkrip untuk diunduh.');
+          return;
+        }
+        const srtBlocks = transcriptHistory.map((item, idx) => {
+          const start = item.elapsedSec;
+          const nextStart = transcriptHistory[idx + 1] ? transcriptHistory[idx + 1].elapsedSec : start + 4;
+          const end = Math.max(start + 2, Math.min(nextStart, start + 7));
+          const pinTag = item.pinned ? '[PENTING] ' : '';
+          return (idx + 1) + '\n' + formatSrtTime(start) + ' --> ' + formatSrtTime(end) + '\n' + pinTag + item.text + '\n';
+        }).join('\n');
+        const dateStamp = new Date().toISOString().slice(0, 10);
+        downloadFile('subtitle-kelas-' + dateStamp + '.srt', srtBlocks, 'text/plain');
+        showToast('File .srt berhasil diunduh!');
+      }
+
+      function copyForWhatsApp() {
+        if (!transcriptHistory.length) {
+          showToast('Belum ada transkrip untuk disalin.');
+          return;
+        }
+        const header =
+          '📝 *Catatan Materi Kelas*' +
+          (prefs.branding.title ? '\n📚 *Topik:* ' + prefs.branding.title : '') +
+          (prefs.branding.speaker ? '\n👤 *Guru/Pemateri:* ' + prefs.branding.speaker : '') +
+          '\n📅 *Tanggal:* ' + new Date().toLocaleDateString('id-ID', { dateStyle: 'medium' }) +
+          '\n\n';
+        const bodyWa = transcriptHistory.map((item) => {
+          return item.pinned
+            ? '⭐ *[' + item.clock + '] ' + item.text + '*'
+            : '• [' + item.clock + '] ' + item.text;
+        }).join('\n');
+        const ok = copyTextToClipboard(header + bodyWa);
+        showToast(ok ? 'Format WA disalin! Tinggal tempel di grup.' : 'Gagal menyalin teks.');
+      }
+
+      function copyWithAiPrompt() {
+        if (!transcriptHistory.length) {
+          showToast('Belum ada transkrip untuk disalin.');
+          return;
+        }
+        const rawTranscript = transcriptHistory.map((item) => {
+          return (item.pinned ? '[POIN PENTING] ' : '') + item.text;
+        }).join('\n');
+
+        const promptText =
+          'Berikut adalah transkrip penjelasan guru di kelas' +
+          (prefs.branding.title ? ' tentang "' + prefs.branding.title + '"' : '') +
+          '. Tolong buatkan:\n' +
+          '1. Rangkuman materi dalam 5–7 poin inti yang mudah dipahami siswa (prioritaskan bagian bertanda [POIN PENTING]).\n' +
+          '2. Daftar istilah kunci beserta definisi singkatnya.\n' +
+          '3. 5 soal latihan pilihan ganda beserta kunci jawabannya.\n\n' +
+          '--- TRANSKRIP ---\n' +
+          rawTranscript;
+
+        const ok = copyTextToClipboard(promptText);
+        showToast(ok ? 'Transkrip + Prompt AI disalin! Tempel ke Gemini/ChatGPT.' : 'Gagal menyalin teks.');
+      }
+
+      // =========================================================
+      // KAMUS KOREKSI OTOMATIS (GLOSSARY MODAL)
+      // =========================================================
+      function renderGlossaryList() {
+        glossaryList.innerHTML = '';
+        if (!prefs.glossary.length) {
+          glossaryList.innerHTML = '<div style="text-align:center;opacity:0.55;padding:16px;">Belum ada kata di kamus koreksi.</div>';
+          return;
+        }
+        prefs.glossary.forEach((item, index) => {
+          const row = document.createElement('div');
+          row.className = 'glossary-item';
+
+          const pair = document.createElement('div');
+          pair.className = 'glossary-pair';
+          pair.innerHTML =
+            '<span class="glossary-wrong">' + item.wrong + '</span>' +
+            '<span>→</span>' +
+            '<span class="glossary-right">' + item.right + '</span>';
+
+          const delBtn = document.createElement('button');
+          delBtn.className = 'btn';
+          delBtn.type = 'button';
+          delBtn.style.color = '#F87171';
+          delBtn.textContent = 'Hapus';
+          delBtn.addEventListener('click', () => {
+            prefs.glossary.splice(index, 1);
+            savePrefs();
+            renderGlossaryList();
+            showToast('Kata dihapus dari kamus.');
+          });
+
+          row.appendChild(pair);
+          row.appendChild(delBtn);
+          glossaryList.appendChild(row);
+        });
+      }
+
+      function addGlossaryItem() {
+        const wrong = glossaryWrongInput.value.trim();
+        const right = glossaryRightInput.value.trim();
+        if (!wrong || !right) {
+          showToast('Isi kata salah dan kata benar terlebih dahulu.');
+          return;
+        }
+        prefs.glossary.unshift({ wrong, right });
+        savePrefs();
+        glossaryWrongInput.value = '';
+        glossaryRightInput.value = '';
+        renderGlossaryList();
+        showToast('Kamus diperbarui: "' + wrong + '" → "' + right + '"');
+      }
+
+      // =========================================================
+      // MODAL, DRAWER, MODE BERSIH & FULLSCREEN
+      // =========================================================
+      function openModal(modalEl) {
+        modalEl.classList.add('open');
+      }
+
+      function closeAllModals() {
+        glossaryModal.classList.remove('open');
+        brandingModal.classList.remove('open');
+        helpModal.classList.remove('open');
+      }
+
+      function isAnyModalOpen() {
+        return glossaryModal.classList.contains('open') ||
+               brandingModal.classList.contains('open') ||
+               helpModal.classList.contains('open');
+      }
+
+      function openDrawer() {
+        drawerBackdrop.classList.add('show');
+        drawer.classList.add('open');
+      }
+
+      function closeDrawer() {
+        drawerBackdrop.classList.remove('show');
+        drawer.classList.remove('open');
+      }
+
+      function toggleCleanMode() {
+        body.classList.toggle('clean-mode');
+        const active = body.classList.contains('clean-mode');
+        showToast(active ? 'Mode Bersih aktif · Tekan H untuk kembali' : 'Toolbar ditampilkan');
+      }
+
+      function toggleFullscreen() {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        } else {
+          document.exitFullscreen().catch(() => {});
+        }
+      }
+
+      // =========================================================
+      // EVENT LISTENERS
+      // =========================================================
+      micBtn.addEventListener('click', () => {
+        if (isRecording) stopRecording();
+        else startRecording();
+      });
+
+      refreshMicBtn.addEventListener('click', () => softRefreshMic(false));
+      pinBtn.addEventListener('click', togglePin);
+      pipBtn.addEventListener('click', togglePiP);
+
+      langSelect.addEventListener('change', () => {
+        prefs.lang = langSelect.value;
+        savePrefs();
+        applyLangDirection(prefs.lang);
+        if (recognition) recognition.lang = prefs.lang;
+        if (isRecording) softRefreshMic(false);
+        showToast('Bahasa diubah ke ' + langSelect.options[langSelect.selectedIndex].text);
+      });
+
+      micSelect.addEventListener('change', () => {
+        if (isRecording) {
+          startAudioMonitor();
+          softRefreshMic(false);
+        }
+      });
+
+      fontDec.addEventListener('click', () => applyFontSize(prefs.fontSize - 6));
+      fontInc.addEventListener('click', () => applyFontSize(prefs.fontSize + 6));
+
+      themeDots.forEach((dot) => {
+        dot.addEventListener('click', () => {
+          applyTheme(dot.getAttribute('data-theme-val'));
+        });
+      });
+
+      clearScreenBtn.addEventListener('click', () => {
+        historyZone.innerHTML = '';
+        updateLiveInterim('');
+        lastFinalText = '';
+        livePlaceholder.style.display = 'block';
+        showToast('Layar dibersihkan (riwayat tetap aman).');
+        syncPiP();
+      });
+
+      clearAllBtn.addEventListener('click', () => {
+        historyZone.innerHTML = '';
+        updateLiveInterim('');
+        lastFinalText = '';
+        transcriptHistory = [];
+        historyCountEl.textContent = '0';
+        drawerBody.innerHTML = '';
+        drawerBody.appendChild(drawerEmpty);
+        drawerEmpty.style.display = 'block';
+        elapsedSeconds = 0;
+        timerEl.textContent = '00:00:00';
+        livePlaceholder.style.display = 'block';
+        showToast('Layar & semua riwayat telah dihapus.');
+        syncPiP();
+      });
+
+      // Drawer & Ekspor
+      openDrawerBtn.addEventListener('click', openDrawer);
+      closeDrawerBtn.addEventListener('click', closeDrawer);
+      drawerBackdrop.addEventListener('click', closeDrawer);
+      downloadTxtBtn.addEventListener('click', exportTxt);
+      downloadSrtBtn.addEventListener('click', exportSrt);
+      copyWaBtn.addEventListener('click', copyForWhatsApp);
+      copyAiBtn.addEventListener('click', copyWithAiPrompt);
+
+      // Mode Bersih & Fullscreen
+      cleanBtn.addEventListener('click', toggleCleanMode);
+      restoreCleanBtn.addEventListener('click', toggleCleanMode);
+      fsBtn.addEventListener('click', toggleFullscreen);
+
+      document.addEventListener('mousemove', () => {
+        if (!body.classList.contains('clean-mode')) return;
+        body.classList.add('cursor-active');
+        clearTimeout(cursorTimer);
+        cursorTimer = setTimeout(() => {
+          body.classList.remove('cursor-active');
+        }, 2000);
+      });
+
+      // Modal Kamus
+      glossaryBtn.addEventListener('click', () => {
+        renderGlossaryList();
+        openModal(glossaryModal);
+      });
+      glossaryAddBtn.addEventListener('click', addGlossaryItem);
+      glossaryRightInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') addGlossaryItem();
+      });
+
+      // Modal Branding
+      brandingBtn.addEventListener('click', () => {
+        brandEnabledInput.checked = Boolean(prefs.branding.enabled);
+        brandTitleInput.value = prefs.branding.title || '';
+        brandSpeakerInput.value = prefs.branding.speaker || '';
+        pendingLogoDataUrl = prefs.branding.logoDataUrl || '';
+        brandLogoInput.value = '';
+        openModal(brandingModal);
+      });
+
+      brandLogoInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        if (file.size > 300 * 1024) {
+          showToast('Ukuran logo maksimal 300KB.');
+          brandLogoInput.value = '';
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => {
+          pendingLogoDataUrl = String(reader.result || '');
+          showToast('Logo siap disimpan.');
+        };
+        reader.readAsDataURL(file);
+      });
+
+      brandLogoClear.addEventListener('click', () => {
+        pendingLogoDataUrl = '';
+        brandLogoInput.value = '';
+        showToast('Logo dihapus (klik Simpan Identitas).');
+      });
+
+      brandingSaveBtn.addEventListener('click', () => {
+        prefs.branding = {
+          enabled: brandEnabledInput.checked,
+          title: brandTitleInput.value.trim(),
+          speaker: brandSpeakerInput.value.trim(),
+          logoDataUrl: pendingLogoDataUrl
+        };
+        savePrefs();
+        applyBranding();
+        closeAllModals();
+        showToast('Identitas header tersimpan!');
+      });
+
+      // Modal Panduan & Tutup Modal
+      helpBtn.addEventListener('click', () => openModal(helpModal));
+      errorClose.addEventListener('click', hideError);
+
+      document.querySelectorAll('.modal-close-btn').forEach((btn) => {
+        btn.addEventListener('click', closeAllModals);
+      });
+      [glossaryModal, brandingModal, helpModal].forEach((m) => {
+        m.addEventListener('click', (e) => {
+          if (e.target === m) closeAllModals();
+        });
+      });
+
+      // Pintasan Keyboard
+      document.addEventListener('keydown', (e) => {
+        const tag = (e.target && e.target.tagName || '').toLowerCase();
+        if (tag === 'input' || tag === 'textarea' || tag === 'select') {
+          if (e.key === 'Escape') closeAllModals();
+          return;
+        }
+
+        if (e.key === 'Escape') {
+          if (isAnyModalOpen()) closeAllModals();
+          else if (drawer.classList.contains('open')) closeDrawer();
+          else if (body.classList.contains('clean-mode')) toggleCleanMode();
+          return;
+        }
+
+        if (isAnyModalOpen()) return;
+
+        if (e.code === 'Space') {
+          e.preventDefault();
+          if (isRecording) stopRecording();
+          else startRecording();
+        } else if (e.key === 'p' || e.key === 'P') {
+          togglePin();
+        } else if (e.key === 'r' || e.key === 'R') {
+          softRefreshMic(false);
+        } else if (e.key === 'h' || e.key === 'H') {
+          toggleCleanMode();
+        } else if (e.key === 'f' || e.key === 'F') {
+          toggleFullscreen();
+        } else if (e.key === '+' || e.key === '=') {
+          applyFontSize(prefs.fontSize + 6);
+        } else if (e.key === '-') {
+          applyFontSize(prefs.fontSize - 6);
+        }
+      });
+
+      // =========================================================
+      // INISIALISASI AWAL
+      // =========================================================
+      applyTheme(prefs.theme);
+      applyFontSize(prefs.fontSize);
+      langSelect.value = prefs.lang;
+      applyLangDirection(prefs.lang);
+      applyBranding();
+      populateMicrophones();
+
+      if (!SpeechRecognition) {
+        micBtn.disabled = true;
+        micBtn.style.opacity = '0.5';
+        showError('<strong>Browser Belum Mendukung:</strong> Fitur pengenalan suara tidak tersedia di browser ini. Silakan buka aplikasi menggunakan <strong>Google Chrome</strong> atau <strong>Microsoft Edge</strong>.');
+        setStatus('error', 'Tidak Didukung', 'Gunakan Google Chrome atau Microsoft Edge');
+      }
+    })();
+  </script>
+</body>
+</html>
